@@ -1,0 +1,44 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# --- Virtual environment (never commit; rebuild from requirements.txt) ---
+venv/
+.venv/
+env/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- HookCatcher local data ---
+# Local SQLite databases and captured payload storage are runtime state.
+*.db
+*.sqlite
+*.sqlite3
+data/
+storage/
+
+# --- Test & coverage caches ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# --- Logs ---
+*.log
+logs/
