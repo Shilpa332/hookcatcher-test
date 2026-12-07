@@ -1,0 +1,11 @@
+# Tooling configuration only.
+#
+# Dependencies are declared EXCLUSIVELY in requirements.txt. This file has no
+# [project] table and no dependency lists on purpose: two dependency sources
+# will eventually disagree, and the pinned requirements.txt is the one that
+# reproduces the environment.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

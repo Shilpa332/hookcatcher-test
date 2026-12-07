@@ -1,0 +1,41 @@
+# HookCatcher runs as one container with one Uvicorn worker.
+#
+# Configuration comes from the project's .env file; HOOKCATCHER_DATABASE_URL is
+# overridden below so the database always lives on the persistent volume rather
+# than inside the ephemeral container filesystem.
+#
+# See DOCKER.md for prerequisites, rebuilds and volume management.
+
+services:
+  hookcatcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hookcatcher:local
+    env_file:
+      - .env
+    environment:
+      # Four slashes: "sqlite:///" plus the absolute path "/data/hookcatcher.db".
+      HOOKCATCHER_DATABASE_URL: "sqlite:////data/hookcatcher.db"
+    ports:
+      - "8000:8000"
+    volumes:
+      - hookcatcher-data:/data
+    healthcheck:
+      # The slim image has no curl, so probe /healthz with the standard library.
+      # urlopen raises on a non-2xx response, which becomes a non-zero exit code.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request
+          urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  hookcatcher-data:
